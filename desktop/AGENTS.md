@@ -58,7 +58,7 @@ Mac: `swift build --package-path app && app/scripts/test.sh`. Windows: `cargo te
 
 To see the window: `OPENAIR_PYTHON=$PWD/.venv/bin/python cargo run -p openair-desktop --manifest-path clients/Cargo.toml -- --demo`. The demo reads and touches nothing on the computer.
 
-Say which systems you built and ran a change on. The Mac and Windows code has not been compiled since the redesign, so a change there is unproven until someone builds it.
+Say which systems you built and ran a change on. The Mac and Windows code has not been compiled yet as OpenAir, so a change there is unproven until someone builds it.
 
 ## Rules
 

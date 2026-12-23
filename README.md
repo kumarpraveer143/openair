@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/openair-logo-dark.svg">
-    <img src="docs/brand/openair-logo-light.svg" alt="OpenAir" width="380">
+    <img src="docs/brand/openair-logo-light.svg" alt="OpenAir, AI voice assistant and phone agent for Android, by Timidlly" width="380">
   </picture>
 </p>
 
@@ -12,14 +12,14 @@
 </p>
 
 <p align="center">
-  <a href="#use-cases">Use cases</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#others-that-do-something-similar">Similar products</a> · <a href="#what-comes-next">What comes next</a>
+  <a href="#use-cases">Use cases</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#similar-products-and-alternatives">Alternatives</a> · <a href="#what-comes-next">What comes next</a>
 </p>
 
-# OpenAir by Timidlly
+# OpenAir by Timidlly: AI voice assistant and phone agent for Android, Windows, Linux and Mac
 
-An assistant that works in your apps. Tell it what you want, and it looks at the screen, plans the steps and does them: taps, clicks, typing and scrolling. It floats over your apps, shows what it is doing, and **Stop** is always there.
+OpenAir is an **AI agent that uses your phone and computer for you**. Tell it what you want, and it looks at the screen, plans the steps and does them: taps, clicks, typing and scrolling. It floats over your apps, shows what it is doing, and **Stop** is always there.
 
-It thinks with the AI you choose: Claude, Gemini, another service, or your own AI agent over MCP with no API key.
+It thinks with the AI you choose: Claude, Gemini, any service in the OpenAI format, or your own AI agent over MCP (Model Context Protocol) with no API key.
 
 ## The idea
 
@@ -147,9 +147,9 @@ More: [desktop/README.md](desktop/README.md).
 ## Known problems
 
 - **Android:** in calls the other person may not hear OpenAir. [Issue #1](https://github.com/thesomitrasr/openair/issues/1), to be fixed later.
-- **Desktop:** no installer exists yet, and the Mac and Windows code has not been compiled since its redesign.
+- **Desktop:** no installer exists yet, and the Mac and Windows code has not been compiled yet.
 
-## Others that do something similar
+## Similar products and alternatives
 
 What is written here comes from each project's own page, read on December 23, 2026. They change quickly, so check their pages too.
 
@@ -178,6 +178,22 @@ These are plans, with no dates promised.
 5. **Video calls:** OpenAir's own face, with a mouth that follows its voice, in more calling apps.
 6. **Phone and computer together:** start a task on one and finish it on the other.
 7. **More languages** beside English and Hindi.
+
+## Questions
+
+**What is OpenAir?** An AI voice assistant that controls apps for you. You speak or type a task, and it reads the screen, plans, taps, types and scrolls until it is done.
+
+**Can an AI agent control my Android phone?** Yes. OpenAir uses Android's accessibility service, which you switch on yourself, so it works without root and without a computer.
+
+**Is OpenAir an alternative to OpenAI Skydive or Gemini screen automation?** It has the same idea: you talk and it clicks. It covers Android and Linux too, and you bring the AI you like. See [the comparison](#similar-products-and-alternatives).
+
+**Which AI models work with it?** Claude, Gemini, and any service in the OpenAI format, with your own key.
+
+**Can Claude Code or another agent use my phone?** Yes, over MCP. OpenAir gives the agent tools to see the screen and act on it, with a key for each agent.
+
+**Does it understand Hindi?** Yes. You can speak Hindi and English, also mixed.
+
+**Is it safe?** The app to download asks before it sends, calls, deletes, installs or pays, and **Stop** is always on the screen while it works. It can still make mistakes, so watch what it does.
 
 ## Before you use it
 

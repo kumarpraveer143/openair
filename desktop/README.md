@@ -29,7 +29,7 @@ This is the real state of each one, as of December 23, 2026.
 | --- | --- | --- |
 | **Linux** | here, `clients/desktop` and `clients/linux` | Runs from source. Tested with a scripted demo and, in Dry run, with a real agent over MCP. Not yet tried on real apps. No installer built yet. |
 | **Windows** | here, `clients/desktop` and `clients/windows` | Written, never built or run with this window. The installer recipe is ready. |
-| **Mac** | here, `app` | Restyled and renamed from Freefall, never built since. Needs macOS 14 or newer. |
+| **Mac** | here, `app` | Written, not built yet as OpenAir. Needs macOS 14 or newer. |
 | **Android** | [`android/`](../android) | Its own app. Test versions have been built and installed on a phone. |
 
 What the code for each computer covers:
@@ -90,7 +90,7 @@ See [the guide](docs/GUIDE.md#voice-that-stays-on-your-mac).
 ## Known problems
 
 - GitHub does not start any build in this account yet, so no installer exists.
-- The Mac and Windows code has not been compiled since the redesign. Expect errors to fix on the first build.
+- The Mac and Windows code has not been compiled yet as OpenAir. Expect errors to fix on the first build.
 - Two of the brain's tests fail when they run as root or behind a proxy that refuses connections: `test_a_folder_that_cannot_be_written_is_reported` and `test_a_bad_system_proxy_fails_cleanly_without_echoing_it`.
 
 ## Keys and privacy

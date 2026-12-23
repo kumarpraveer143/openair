@@ -40,7 +40,11 @@ python3 tools/get-sdk.py sdk             # Google's SDK parts; by fetching them 
 ANDROID_HOME=$PWD/sdk bash tools/build.sh testing
 ```
 
-The app is then in `build/openair-testing.apk`. With Android Studio or Gradle 8.14, use `gradle assembleTrialRelease`.
+The app is then in `build/openair-testing.apk`. With Android Studio or Gradle 8.14, use `gradle assembleTrialRelease`. It needs a test key first:
+
+```sh
+keytool -genkeypair -keystore app/test-only.keystore -storepass openair-test -keypass openair-test -alias test -dname "CN=OpenAir test only" -keyalg RSA -keysize 2048 -validity 10000 -storetype PKCS12
+```
 
 **Signing.** No key is in this repository. The test build looks for `app/test-only.keystore`, or the file named in `OPENAIR_TEST_KEYSTORE`. Set `OPENAIR_NEW_TEST_KEY=1` to make a new one. Android installs an update only when it has the same key as the app on the phone. For the production app set `OPENAIR_KEYSTORE`, `OPENAIR_KEY_ALIAS` and `OPENAIR_KEY_PASSWORD`.
 
