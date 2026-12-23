@@ -19,6 +19,8 @@
 
 OpenAir is an **AI agent that uses your phone and computer for you**. Tell it what you want, and it looks at the screen, plans the steps and does them: taps, clicks, typing and scrolling. It floats over your apps, shows what it is doing, and **Stop** is always there.
 
+Looking for an **OpenAI Skydive alternative**? OpenAir is a Skydive alternative that also works on Android phones, with the AI you choose.
+
 It thinks with the AI you choose: Claude, Gemini, any service in the OpenAI format, or your own AI agent over MCP (Model Context Protocol) with no API key.
 
 ## The idea
@@ -185,7 +187,9 @@ These are plans, with no dates promised.
 
 **Can an AI agent control my Android phone?** Yes. OpenAir uses Android's accessibility service, which you switch on yourself, so it works without root and without a computer.
 
-**Is OpenAir an alternative to OpenAI Skydive or Gemini screen automation?** It has the same idea: you talk and it clicks. It covers Android and Linux too, and you bring the AI you like. See [the comparison](#similar-products-and-alternatives).
+**Is OpenAir a Skydive alternative?** Yes. Like OpenAI Skydive, you talk and it does the clicking. As a Skydive alternative it is made for Android and Linux too, needs no ChatGPT plan, and lets you bring the AI you like. It is a younger project, and its Windows and Mac apps are not built yet. See [the comparison](#similar-products-and-alternatives).
+
+**Is it an alternative to Gemini screen automation?** Yes. It runs on Android 11 or newer and has no fixed list of apps.
 
 **Which AI models work with it?** Claude, Gemini, and any service in the OpenAI format, with your own key.
 
