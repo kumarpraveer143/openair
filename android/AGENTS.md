@@ -67,3 +67,7 @@ The notices in `THIRD_PARTY_NOTICES.txt` and `app/src/main/assets/licences.txt` 
 ## Open bugs
 
 See the [issues](https://github.com/thesomitrasr/openair/issues). The first is that the other person may not hear OpenAir in a call. Start with `Calls.talk`, `Direct.open` and `CallLine.open`.
+
+## The app people download
+
+`download/` holds only the production app, which asks before risky steps, never the test one. For a new version replace the file, and change the link, the version and the SHA-256 in both READMEs. Say plainly whether that file was opened on a phone.

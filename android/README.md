@@ -28,6 +28,7 @@ Two apps come from the same code. **OpenAir Test** runs tasks straight through a
 | `app/` | The Android app: screen control, voice, calls, notifications and the pages. |
 | `relay/` | A small Node.js server, so that an agent in the cloud can reach the phone. |
 | `tools/` | Fetches Google's SDK parts and builds the app without Gradle. |
+| `download/` | The app to install. |
 | `docs/DESIGN.md` | How it all works and why. |
 | `AGENTS.md` | What an AI agent has to know before it changes the code. |
 
@@ -43,11 +44,15 @@ The app is then in `build/openair-testing.apk`. With Android Studio or Gradle 8.
 
 **Signing.** No key is in this repository. The test build looks for `app/test-only.keystore`, or the file named in `OPENAIR_TEST_KEYSTORE`. Set `OPENAIR_NEW_TEST_KEY=1` to make a new one. Android installs an update only when it has the same key as the app on the phone. For the production app set `OPENAIR_KEYSTORE`, `OPENAIR_KEY_ALIAS` and `OPENAIR_KEY_PASSWORD`.
 
-## Install the test version
+## Install it
 
-1. Open the APK on the phone and allow installs from that app when Android asks.
-2. Open **OpenAir Test** and follow the steps on its first page.
+[Download OpenAir 0.13](https://github.com/thesomitrasr/openair/raw/main/android/download/openair-0.13.apk). This is the app that asks before risky steps. It is signed with a temporary key, so a later version with the permanent key means removing this one first. The file itself has not been opened on a phone yet.
+
+1. Open the file on the phone and allow installs from that app when Android asks.
+2. Open **OpenAir** and follow the steps on its first page.
 3. If Android says the setting is restricted: App info, three dots, **Allow restricted settings**, then switch on accessibility again.
+
+**OpenAir Test** installs the same way, from your own build. It is a separate app, so both can be on one phone.
 
 If Google Play Protect says **App blocked to protect your device**: in some countries it blocks every app from a browser, chat or file manager that can use accessibility or read notifications. OpenAir needs both. Installing from a computer with `adb install -r` may work. That has not been tried on a phone with that block.
 

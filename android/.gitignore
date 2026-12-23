@@ -5,6 +5,7 @@ local.properties
 .idea/
 *.iml
 *.apk
+!download/*.apk
 *.aab
 *.jks
 *.keystore

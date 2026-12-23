@@ -7,3 +7,5 @@
 .env.*
 !.env.example
 .DS_Store
+# The app that people download is the one exception
+!android/download/*.apk
