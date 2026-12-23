@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import stat
 
 import pytest
@@ -56,6 +57,24 @@ def test_a_task_store_that_is_not_a_database_is_named(tmp_path):
     text = joined(datadir.report(tmp_path))
     assert "tasks.sqlite" in text
     assert "cannot be" in text
+
+
+@pytest.mark.parametrize("name", ["C# work", "50%20off", "what? really", "Données"])
+def test_a_task_store_is_read_whatever_the_folder_is_called(tmp_path, name):
+    if os.name == "nt" and "?" in name:
+        pytest.skip("Windows does not allow ? in a folder name")
+    folder = tmp_path / name
+    folder.mkdir()
+    db = sqlite3.connect(folder / "tasks.sqlite")
+    db.execute("CREATE TABLE tasks (id TEXT)")
+    db.commit()
+    db.close()
+
+    text = joined(datadir.report(folder))
+
+    assert "tasks, notes and history" in text
+    assert "cannot be" not in text
+    assert len(list(tmp_path.iterdir())) == 1  # nothing created beside it
 
 
 def test_a_catalog_file_that_is_not_json_is_named(tmp_path):
