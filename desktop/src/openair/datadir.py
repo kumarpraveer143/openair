@@ -19,6 +19,7 @@ import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import quote
 
 from .app_notes import FILE_NAME as NOTES_FILE
 
@@ -116,8 +117,10 @@ def _notes_problem(path: Path) -> str:
 def _tasks_problem(path: Path) -> str:
     if not path.exists():
         return ""
+    # Escaped, since this is a URI: a "#" in the folder's name would cut the path
+    # short and drop mode=ro, so SQLite would create an empty file there instead.
     try:
-        db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        db = sqlite3.connect(f"file:{quote(str(path))}?mode=ro", uri=True)
     except sqlite3.Error as exc:
         return f"cannot be opened ({exc})"
     try:
