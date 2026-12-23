@@ -80,6 +80,7 @@ What is written here comes from each project's own page, read on December 23, 20
 
 | Name | What it is | How OpenAir differs |
 |---|---|---|
+| [Skydive](https://learn.chatgpt.com/docs/features/skydive) (OpenAI) | Controls a Mac or Windows computer by voice or text, and acts while you are still talking. For ChatGPT Pro, and Business with a Premium seat. | Is made for Android and Linux too, you choose the AI, and it needs no ChatGPT plan |
 | [Gemini screen automation](https://support.google.com/pixelphone/answer/16940971) (Google) | A beta in the Gemini app that does tasks in selected apps, on selected Pixel, Samsung and Motorola phones and in five countries | Runs on Android 11 or newer, has no fixed list of apps, and you choose the AI |
 | [Panda](https://github.com/Ayush0Chaudhary/blurr) | An Android agent that sees the screen, taps, swipes and types. Free for personal use, with a separate licence for business. | Also works with no API key, through your own agent over MCP |
 | [Mobilerun](https://github.com/droidrun/mobilerun) (formerly Droidrun) | An open source framework to control Android phones and iPhones with code or AI agents, from a computer or in its cloud | An app on the phone itself, for people who don't write code |
