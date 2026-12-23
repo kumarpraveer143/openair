@@ -11,6 +11,10 @@
   <b>SomitraSR</b>: <a href="https://x.com/TheSomitraSR">X (Twitter)</a> · <a href="https://www.linkedin.com/in/thesomitrasr">LinkedIn</a>
 </p>
 
+<p align="center">
+  <a href="#use-cases">Use cases</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#others-that-do-something-similar">Similar products</a> · <a href="#what-comes-next">What comes next</a>
+</p>
+
 # OpenAir by Timidlly
 
 An assistant that works in your apps. Tell it what you want, and it looks at the screen, plans the steps and does them: taps, clicks, typing and scrolling. It floats over your apps, shows what it is doing, and **Stop** is always there.
@@ -27,9 +31,9 @@ Phones and computers are full of apps, and each one makes you learn its buttons.
 - **You can watch it and stop it.** The plan and every touch are shown, and **Stop** is always in the same place.
 - **It remembers on your device.** Tasks, notes and conversations are kept there, not on a server of ours.
 
-## What people can use it for
+## Use cases
 
-| Use | For example |
+| Use case | For example |
 |---|---|
 | **Hands are busy** | "Reply to Mom that I'm leaving now", while cooking or walking |
 | **Long, dull steps** | Going through an app's settings, filling in a form, copying details from one app to another |
@@ -63,11 +67,82 @@ This is the real state of each one, as of December 23, 2026.
 
 Windows, Linux and Mac have nothing to download yet. You can run the Linux one [from source](desktop/README.md).
 
-## Start here
+## Read more
 
-- **Android:** [what it does, how to build and install it](android/README.md), and [how it works](android/docs/DESIGN.md)
-- **Windows, Linux and Mac:** [how to try and build it](desktop/README.md), and [the guide](desktop/docs/GUIDE.md)
-- **AI agents and anyone changing the code:** [AGENTS.md](AGENTS.md)
+- **Android:** [what it does and how to install it](android/README.md), and [how it works](android/docs/DESIGN.md)
+- **Windows, Linux and Mac:** [what works on each](desktop/README.md), and [the guide](desktop/docs/GUIDE.md)
+
+## Use the source code, step by step
+
+**1. Get the code**
+
+```sh
+git clone https://github.com/thesomitrasr/openair.git
+cd openair
+```
+
+**2. Pick the app you want**
+
+<details open>
+<summary><b>Android</b></summary>
+
+You need Linux (or WSL on Windows), Java 17 or newer, Python 3 and Node. On a Mac, open the `android` folder in Android Studio instead.
+
+```sh
+cd android
+sh core/test/run.sh                 # 1. run the tests
+python3 tools/get-sdk.py sdk        # 2. get Google's build tools (this accepts Google's SDK licence)
+OPENAIR_NEW_TEST_KEY=1 ANDROID_HOME=$PWD/sdk bash tools/build.sh testing    # 3. build the app
+sdk/platform-tools/adb install -r build/openair-testing.apk                 # 4. install it on a phone connected by USB
+```
+
+`OPENAIR_NEW_TEST_KEY=1` makes your own signing key, and you need it only for the first build. Keep the key file it makes, `app/test-only.keystore`, and never commit it. If the phone already has an OpenAir Test signed with another key, remove that one first.
+
+Step 4 needs USB debugging on the phone. You can also copy the APK to the phone and open it there.
+
+Then on the phone:
+
+1. Open **OpenAir Test** and switch on **Let OpenAir use the phone**.
+2. Choose the AI and paste your own key for it, or connect your own AI agent under **Agents**.
+3. Touch the green button and say what you want.
+
+The test app does risky steps without asking and asks only before it pays. More: [android/README.md](android/README.md).
+
+</details>
+
+<details>
+<summary><b>Linux</b></summary>
+
+You need Rust 1.95 or newer and Python 3.11 or newer. With X11 you also need `libxkbcommon-x11`.
+
+```sh
+cd desktop
+python3 -m venv .venv && .venv/bin/pip install -e .
+OPENAIR_PYTHON=$PWD/.venv/bin/python cargo run -p openair-desktop --manifest-path clients/Cargo.toml -- --demo
+```
+
+`--demo` plays a scripted task and touches nothing on your computer. Leave it out for the real thing, then add your key in **Settings** or pick **My AI agent**.
+
+</details>
+
+<details>
+<summary><b>Windows and Mac</b></summary>
+
+The code is written and has not been built yet, so expect errors to fix on the first try.
+
+- **Mac:** `make app` in `desktop/`, on macOS 14 or newer with the Command Line Tools.
+- **Windows:** `clients/windows/packaging/build-msi.ps1` in `desktop/`.
+
+More: [desktop/README.md](desktop/README.md).
+
+</details>
+
+**3. Change it**
+
+- The Android app's thinking, safety rules and memory are in `android/core/`, and its screens, voice and touches are in `android/app/`.
+- The computer app's brain is in `desktop/src/openair/`, and its windows are in `desktop/clients/` and `desktop/app/`.
+- Working with an AI agent such as Claude Code? It reads [AGENTS.md](AGENTS.md) by itself, with the rules and the map of the code.
+- Run the tests before you share a change. The licence of each part is [below](#licences).
 
 ## Known problems
 
