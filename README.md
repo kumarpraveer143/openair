@@ -12,11 +12,11 @@
 </p>
 
 <p align="center">
-  <a href="docs/video/openair-overview.mp4"><img src="docs/video/openair-overview.gif" alt="OpenAir on an Android phone: it hears a task, plans it, asks before it sends a message, and can be stopped" width="760"></a>
+  <a href="docs/video/openair-overview-720p.mp4"><img src="docs/video/openair-overview.gif" alt="OpenAir on an Android phone: it hears a task, plans it, asks before it sends a message, and can be stopped" width="760"></a>
 </p>
 
 <p align="center">
-  <b><a href="docs/video/openair-overview.mp4">Watch the overview video</a></b> (91 seconds, with sound). The phone screens in it are drawn, not recorded.
+  <b><a href="docs/video/openair-overview-720p.mp4">Watch the overview video</a></b> (91 seconds, with sound), or <a href="https://github.com/thesomitrasr/openair/raw/main/docs/video/openair-overview.mp4">download it in full HD</a>. The phone screens in it are drawn, not recorded.
 </p>
 
 <p align="center">
