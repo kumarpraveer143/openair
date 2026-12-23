@@ -50,7 +50,7 @@ keytool -genkeypair -keystore app/test-only.keystore -storepass openair-test -ke
 
 ## Install it
 
-[Download OpenAir 0.13](https://github.com/thesomitrasr/openair/raw/main/android/download/openair-0.13.apk). This is the app that asks before risky steps. It is signed with a temporary key, so a later version with the permanent key means removing this one first. The file itself has not been opened on a phone yet.
+[Download OpenAir 0.13](https://github.com/thesomitrasr/openair/raw/main/android/download/openair-0.13.apk). This is the app that asks before risky steps. It is signed with a temporary key, so a later version with the permanent key means removing this one first. The file passed a short test on an Android 11 emulator and has not been tried on a real phone yet.
 
 1. Open the file on the phone and allow installs from that app when Android asks.
 2. Open **OpenAir** and follow the steps on its first page.

@@ -12,6 +12,14 @@
 </p>
 
 <p align="center">
+  <a href="docs/video/openair-overview.mp4"><img src="docs/video/openair-overview.gif" alt="OpenAir on an Android phone: it hears a task, plans it, asks before it sends a message, and can be stopped" width="760"></a>
+</p>
+
+<p align="center">
+  <b><a href="docs/video/openair-overview.mp4">Watch the overview video</a></b> (91 seconds, with sound). The phone screens in it are drawn, not recorded.
+</p>
+
+<p align="center">
   <a href="#use-cases">Use cases</a> · <a href="#download">Download</a> · <a href="#use-the-source-code-step-by-step">Use the source code</a> · <a href="#similar-products-and-alternatives">Alternatives</a> · <a href="#what-comes-next">What comes next</a>
 </p>
 
@@ -63,7 +71,7 @@ This is the real state of each one, as of December 23, 2026.
 **[Download OpenAir for Android 0.13](https://github.com/thesomitrasr/openair/raw/main/android/download/openair-0.13.apk)** (Android 11 or newer). [How to install it](android/README.md#install-it).
 
 - It asks before it sends, calls, deletes, installs or pays.
-- It is an early version. The test app from the same code has been used on a phone, but **this file itself has not been opened on one yet.**
+- It is an early version. This file passed a short test on an Android 11 emulator, where it asked before sending and stopped when told to. **It has not been tried on a real phone yet,** but the test app from the same code has.
 - It is signed with a temporary key. When a version with the permanent key comes, you have to remove this one first, and its data goes with it.
 - To check the file, its SHA-256 is `31132e61c123c4fc7f1875d15302491bc078bf50f97c8f94748e942a1c8ae844`.
 
