@@ -1,0 +1,9 @@
+*.keystore
+*.jks
+*.p12
+*.apk
+*.aab
+.env
+.env.*
+!.env.example
+.DS_Store

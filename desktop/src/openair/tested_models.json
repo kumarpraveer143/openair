@@ -1,0 +1,8 @@
+{
+  "about": "Models that passed the OpenAir benchmark. openair models marks them 'tested with OpenAir'. Add an id only after it passes the benchmark.",
+  "updated": "2026-12-15",
+  "models": {
+    "openrouter": [],
+    "vercel": []
+  }
+}

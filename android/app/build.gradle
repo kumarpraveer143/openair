@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.timidlly.openair'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.timidlly.openair'
+        minSdk 30
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '13') as int)
+        versionName '0.13'
+    }
+
+    signingConfigs {
+        // For test builds only, so each one installs over the last. No key is in this repository: put yours at app/test-only.keystore.
+        testing {
+            storeFile file('test-only.keystore')
+            storePassword System.getenv('OPENAIR_TEST_KEY_PASSWORD') ?: 'openair-test'
+            keyAlias 'test'
+            keyPassword System.getenv('OPENAIR_TEST_KEY_PASSWORD') ?: 'openair-test'
+        }
+    }
+
+    flavorDimensions = ['stage']
+    productFlavors {
+        // Tasks run straight through. Only paying asks. Its own name, icon and app id.
+        // Gradle does not allow a flavour whose name starts with "test", so it is called trial here.
+        trial {
+            dimension 'stage'
+            applicationIdSuffix '.test'
+            versionNameSuffix '-test'
+            buildConfigField 'boolean', 'TESTING', 'true'
+            signingConfig signingConfigs.testing
+        }
+        production {
+            dimension 'stage'
+            buildConfigField 'boolean', 'TESTING', 'false'
+        }
+    }
+
+    buildFeatures { buildConfig true }
+    sourceSets { main { java.srcDirs += '../core/src' }; trial { res.srcDirs = ['src/testing/res'] } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; checkReleaseBuilds true; disable 'OldTargetApi', 'GradleDependency' }
+}

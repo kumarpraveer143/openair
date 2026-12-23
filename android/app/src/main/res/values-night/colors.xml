@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#071814</color>
+    <color name="surface">#0E2620</color>
+    <color name="sunken">#0A1E19</color>
+    <color name="ink">#F1F6F4</color>
+    <color name="ink2">#AEC2BB</color>
+    <!-- Small text on see-through surfaces, where more contrast is needed. -->
+    <color name="glass_ink2">#C6D6D0</color>
+    <color name="line">#1E3A32</color>
+    <color name="brand">#14B87A</color>
+    <color name="brand_soft">#123D2F</color>
+    <color name="action">#5FDDAA</color>
+    <color name="action_text">#06231B</color>
+</resources>

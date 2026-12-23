@@ -1,0 +1,78 @@
+<!--
+  OpenAir for Windows: the client binary and the bundled brain (python.org's
+  signed embeddable CPython with the brain and its pinned dependencies). WiX
+  Toolset 5 and its UI extension, built by build-msi.ps1, which stages the
+  files and passes the three variables below.
+  Per-machine install into Program Files; bin\ goes on PATH. A Start menu
+  entry "OpenAir" opens the app window (bin\openair.exe), which starts the
+  brain itself; openair.cmd does the same in a terminal. The installer shows the license, progress, and a last page that says
+  where OpenAir went and how to start it. Apps and features lists it.
+
+  Built on the public msi job, which also installs it, checks the Start menu
+  entry and the Apps and features entry, and removes it (check-msi.ps1).
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package
+      Name="OpenAir"
+      Manufacturer="Timidlly"
+      Version="$(var.Version)"
+      UpgradeCode="8074DEAF-D491-4CE3-97D1-A2D4037CE66D"
+      Scope="perMachine"
+      Compressed="yes">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of OpenAir is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Apps and features: links. No Modify button (there is one feature):
+         WixUI_Minimal below sets ARPNOMODIFY itself, and setting it here too
+         fails the build (WIX0091, duplicate property). -->
+    <Property Id="ARPURLINFOABOUT" Value="https://welcome.timidlly.com/" />
+    <!-- The Id ends in the target's own ending, or Windows shows no icon. -->
+    <Icon Id="OpenAirIcon.exe" SourceFile="$(var.StageDir)\openair.ico" />
+    <Property Id="ARPPRODUCTICON" Value="OpenAirIcon.exe" />
+    <Property Id="ARPHELPLINK" Value="https://welcome.timidlly.com/contact" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="OpenAir" />
+    </StandardDirectory>
+
+    <!-- Everything build-msi.ps1 staged: bin\, brain\, openair.cmd, openair-brain.cmd, LICENSE.txt. -->
+    <ComponentGroup Id="Staged" Directory="INSTALLFOLDER">
+      <Files Include="$(var.StageDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="PathEntry" Directory="INSTALLFOLDER" Guid="60D106BF-6288-48C9-A1E6-AA5DE7D5AF55">
+      <Environment Id="OpenAirPath" Name="PATH" Value="[INSTALLFOLDER]bin" Permanent="no" Part="last" Action="set" System="yes" />
+    </Component>
+
+    <!-- The Start menu entry, for all users (ProgramMenuFolder is the common
+         Start menu in a per-machine install). A shortcut's component needs a registry
+         key path under HKCU (ICE43), as in WiX's own Start menu example. -->
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenuEntry" Guid="CACC5BC3-C0E5-4988-A9B7-C5A06B069454">
+        <Shortcut Id="OpenAirStart"
+                  Name="OpenAir"
+                  Description="Tell your computer what to do. By Timidlly"
+                  Target="[INSTALLFOLDER]bin\openair.exe"
+                  Icon="OpenAirIcon.exe"
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" Key="Software\Timidlly\OpenAir" Name="StartMenuEntry" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="OpenAir" Level="1">
+      <ComponentGroupRef Id="Staged" />
+      <ComponentRef Id="PathEntry" />
+      <ComponentRef Id="StartMenuEntry" />
+    </Feature>
+
+    <!-- License, progress and a last page. The last page names the folder,
+         set at run time so [INSTALLFOLDER] is the real one. -->
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.LicenseRtf)" />
+    <SetProperty Id="WIXUI_EXITDIALOGOPTIONALTEXT"
+                 Value="OpenAir is installed in [INSTALLFOLDER]. Start it from the Start menu: OpenAir."
+                 After="CostFinalize"
+                 Sequence="ui" />
+  </Package>
+</Wix>

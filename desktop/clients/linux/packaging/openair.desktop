@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=OpenAir
+Comment=Say or type what you want done on your computer. By Timidlly
+Exec=openair
+Icon=openair
+Terminal=false
+StartupWMClass=com.timidlly.openair
+Categories=Utility;

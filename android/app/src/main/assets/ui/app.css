@@ -1,0 +1,41 @@
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+/* light-dark() only came to WebView in 2024, so the two sets of colors are written out. */
+:root{color-scheme:light dark;--bg:#F4F6F5;--surface:#fff;--sunken:#EDF1EF;--ink:#0A2922;--ink2:#39524B;--line:#D9E0DD;--line2:#BECAC5;--brand:#019961;--text:#00633F;--soft:#DDF1E8;--act:#017A4E;--on:#fff;--glass:rgba(255,255,255,.62);--bar:rgba(255,255,255,.76);--rim:rgba(255,255,255,.95);--rim2:rgba(255,255,255,.3);--deep:rgba(1,60,40,.10);--b1:rgba(1,153,97,.30);--b2:rgba(1,153,97,.18);--b3:rgba(95,221,170,.34)}
+@media(prefers-color-scheme:dark){:root{--bg:#071814;--surface:#0E2620;--sunken:#0A1E19;--ink:#F1F6F4;--ink2:#AEC2BB;--line:#1E3A32;--line2:#31544A;--text:#5FDDAA;--soft:#123D2F;--act:#5FDDAA;--on:#06231B;--glass:rgba(24,62,51,.52);--bar:rgba(11,32,27,.76);--rim:rgba(255,255,255,.34);--rim2:rgba(255,255,255,.05);--deep:rgba(0,0,0,.35);--b1:rgba(1,153,97,.42);--b2:rgba(1,153,97,.26);--b3:rgba(20,184,122,.24)}}
+*{box-sizing:border-box;min-width:0;margin:0}html,body{height:100%}
+/* A see-through look: surfaces of clear glass over soft green light. It stands still, so it costs no battery. */
+body{background:radial-gradient(60% 38% at 8% 4%,var(--b1),transparent 100%),radial-gradient(55% 34% at 102% 30%,var(--b3),transparent 100%),radial-gradient(70% 40% at 20% 78%,var(--b2),transparent 100%),radial-gradient(50% 30% at 96% 100%,var(--b1),transparent 100%),var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.15}h1{font-size:29px;margin:18px 0 6px}h2{font-size:19px;margin:26px 0 10px}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;text-align:start;padding:0}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+#page{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 118px;user-select:none;-webkit-user-select:none}
+p{color:var(--ink2);margin:0 0 12px}.sel{user-select:text;-webkit-user-select:text}
+.c{background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px var(--rim2),0 6px 22px -10px var(--deep);border-radius:24px;overflow:hidden;margin-bottom:14px}.pad{padding:15px}
+.li{display:flex;align-items:center;gap:13px;width:100%;padding:13px 15px;min-height:60px}.li+.li{border-top:1px solid var(--deep)}
+.li b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}.li small{display:block;font-size:14px;color:var(--ink2);line-height:1.35;margin-top:1px;overflow-wrap:anywhere}.g{flex:1}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--text);display:grid;place-items:center;flex:none}.ic.off{background:var(--sunken);color:var(--ink2)}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line2);position:relative;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .3s cubic-bezier(.34,1.5,.64,1),width .2s;box-shadow:0 2px 6px rgba(0,30,20,.25)}button:active>.sw:after{width:28px}
+[aria-checked=true]>.sw{background:var(--brand)}[aria-checked=true]>.sw:after{left:23px}
+.b{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:99px;background:var(--act);color:var(--on);font-weight:600;width:100%;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px var(--act);transition:transform .3s cubic-bezier(.34,1.6,.64,1)}.b:active,.opt:active,.ic:active{transform:scale(.97)}
+.b.q{background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px var(--rim2),0 6px 22px -10px var(--deep);color:var(--ink)}.b.m{min-height:46px;width:auto;padding:0 18px;margin:0}.b:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.in{display:block;width:100%;min-height:50px;border:0;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line2),inset 0 2px 5px var(--deep);padding:12px 16px;font-size:16px;margin-bottom:10px;user-select:text;-webkit-user-select:text}textarea.in{min-height:92px;resize:none}.in::placeholder{color:var(--ink2)}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin:4px 2px 6px}
+.opt{display:flex;gap:13px;align-items:flex-start;width:100%;padding:15px;border-radius:24px;background:var(--glass);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px var(--rim2),0 6px 22px -10px var(--deep);margin-bottom:10px;transition:transform .3s cubic-bezier(.34,1.6,.64,1)}.opt[aria-checked=true]{box-shadow:inset 0 0 0 2.5px var(--brand);background:var(--soft)}
+.opt i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line2);margin-top:2px;flex:none}.opt[aria-checked=true] i{box-shadow:inset 0 0 0 7px var(--brand);background:#fff}.opt b{display:block;font-weight:600}.opt span span{font-size:14px;color:var(--ink2);display:block}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--text)}
+pre{font:500 13.5px/1.5 ui-monospace,"Roboto Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunken);border-radius:14px;padding:13px 15px;margin-bottom:10px;user-select:text;-webkit-user-select:text}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;color:var(--text);font-weight:600}.by{font-size:14px}
+ol{margin:0 0 14px;padding-left:24px}ol li{margin-bottom:8px}.t{color:var(--text);font-weight:600;min-height:44px}
+nav{position:fixed;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:34px;background:var(--bar);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 1px 0 var(--rim),inset 0 0 0 1px var(--rim2),0 12px 34px -12px rgba(0,40,28,.45);padding:6px}
+/* The drop that flows to the page you are on. */
+nav i{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);border-radius:28px;background:var(--soft);box-shadow:inset 0 1px 0 var(--rim);transform:translateX(calc(var(--at,0)*100%));transition:transform .45s cubic-bezier(.34,1.35,.64,1)}
+nav button{display:grid;justify-items:center;gap:3px;font-size:13px;font-weight:500;color:var(--ink);min-height:52px;align-content:center;border-radius:28px;position:relative}nav [aria-current]{color:var(--text);font-weight:600}
+#toast{position:fixed;left:20px;right:20px;bottom:100px;background:var(--ink);color:var(--bg);border-radius:22px;padding:13px 16px;opacity:0;pointer-events:none;transition:opacity .2s;font-size:15px}#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:var(--surface)}}
+/* Plain surfaces for people who asked for them, here or in Android. */
+body.solid{background:var(--bg)}.solid .c,.solid .opt,.solid .b.q,.solid .in,.solid nav{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px var(--line2)}.solid .opt[aria-checked=true]{background:var(--soft);box-shadow:inset 0 0 0 2.5px var(--brand)}
+@media(prefers-reduced-transparency:reduce){body{background:var(--bg)}.c,.opt,.b.q,.in,nav{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}

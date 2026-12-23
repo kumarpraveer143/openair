@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OpenAir</string>
+    <string name="tile">Ask OpenAir</string>
+    <string name="hands_summary">Lets OpenAir see and use the screen for the tasks you give it.</string>
+    <string name="hands_description">OpenAir uses this to do the tasks you give it. It reads what is on the screen, and it taps, types and scrolls in your apps.\n\nWhile it works on a task, the text on the screen goes to the AI model you chose. A picture of the screen goes too when it is needed. Nothing is read or sent when no task is running.\n\nOnly if you switch on answering calls, it also listens and talks in the calls you let it take. It tells the caller that it is an AI, and it records nothing.\n\nIt never reads password fields. You can stop it at any time with Stop, or by pressing Volume down twice.</string>
+</resources>

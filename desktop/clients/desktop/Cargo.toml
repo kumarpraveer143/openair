@@ -1,0 +1,35 @@
+[package]
+name = "openair-desktop"
+description = "OpenAir by Timidlly for Windows and Linux: the app window"
+version.workspace = true
+edition.workspace = true
+# eframe needs a newer compiler than the command-line clients.
+rust-version = "1.95"
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "openair"
+path = "src/main.rs"
+
+[features]
+default = []
+# Ask before every risky step. Without it (the test version) only steps that pay ask.
+production = []
+# Wayland screen capture through PipeWire (needs libpipewire's headers to build).
+pipewire = ["openair-linux/pipewire"]
+
+[dependencies]
+openair-client-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+# The window: pure Rust, drawn with OpenGL, screen reader support through AccessKit.
+eframe = { version = "=0.38.1", default-features = false, features = ["accesskit", "glow", "wayland", "x11", "clipboard", "system_fonts"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+openair-linux = { path = "../linux" }
+keyring = { version = "=3.6.3", default-features = false, features = ["async-secret-service", "async-io", "crypto-rust"] }
+
+[target.'cfg(windows)'.dependencies]
+openair-windows = { path = "../windows" }
+keyring = { version = "=3.6.3", default-features = false, features = ["windows-native"] }
